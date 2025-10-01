@@ -1,7 +1,7 @@
 # WhiteFlag Get Fee For Discontinue Signal
 
 ```HTTP
-POST /v1/whiteflag/get_fee_for_discontinue_signal/{signal_id}/
+POST /v1/whiteflag/get_fee_for_discontinue_signal/<int:signal_id>/
 ```
 
 Calculates the blockchain transaction fee required to discontinue (retract) a previously sent WhiteFlag signal. This endpoint helps users determine the cost of sending a discontinuation message before committing to the operation.
@@ -137,7 +137,7 @@ Discontinuation fees are influenced by:
 - Fee is calculated dynamically based on current blockchain conditions
 - Fee amount is returned in smallest units (planck): 1 FNL = 1,000,000,000,000 planck
 - The encoded_signal shows the exact discontinuation message that would be sent
-- Use this endpoint before calling `/v1/whiteflag/discontinue_signal/{signal_id}/`
+- Use this endpoint before calling `/v1/whiteflag/discontinue_signal/<int:signal_id>/`
 - Only WhiteFlag signals (starting with "574631") can be discontinued
 - The original signal must be successfully decodable
 - Discontinuation messages always use referenceIndicator "4"

@@ -1,7 +1,7 @@
 # WhiteFlag Discontinue Signal
 
 ```HTTP
-POST /v1/whiteflag/discontinue_signal/{signal_id}/
+POST /v1/whiteflag/discontinue_signal/<int:signal_id>/
 ```
 
 Discontinues (retracts) a previously sent WhiteFlag signal by creating a discontinuation message and sending it to the blockchain. This operation marks the original signal as inactive and creates a permanent record of the discontinuation.
@@ -152,7 +152,7 @@ The discontinuation message includes:
 - The original signal remains in the database but is marked inactive
 - Discontinuation is permanent and creates an immutable audit trail
 - Transaction fees are deducted for the discontinuation message
-- Use `/v1/whiteflag/get_fee_for_discontinue_signal/{signal_id}/` first to check fees
+- Use `/v1/whiteflag/get_fee_for_discontinue_signal/<int:signal_id>/` first to check fees
 - Only WhiteFlag signals (starting with "574631") can be discontinued
 - The discontinuation message uses the same message code as the original
 - This endpoint requires both WhiteFlag CLI service and Fennel subservice
