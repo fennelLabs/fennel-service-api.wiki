@@ -60,7 +60,7 @@ This endpoint does not require a request body.
 
 ```json
 {
-  "error": "could not get account json"
+  "error": "account data unavailable"
 }
 ```
 
@@ -98,7 +98,7 @@ curl -X POST "https://fennel.network/api/v1/fennel/download_account_as_json/" \
 
 ```json
 {
-  "error": "could not get account json"
+  "error": "account data unavailable"
 }
 ```
 
@@ -153,7 +153,7 @@ curl -X POST "https://fennel.network/api/v1/fennel/download_account_as_json/" \
 #### No Mnemonic Created
 ```json
 {
-  "error": "could not get account json"
+  "error": "account data unavailable"
 }
 ```
 **Resolution**: Ensure the user has created a mnemonic using the create_account endpoint
@@ -161,7 +161,7 @@ curl -X POST "https://fennel.network/api/v1/fennel/download_account_as_json/" \
 #### Subservice Unavailable
 ```json
 {
-  "error": "could not get account json"
+  "error": "account data unavailable"
 }
 ```
 **Resolution**: Check Fennel subservice status and connectivity
@@ -181,7 +181,7 @@ The endpoint integrates with the Fennel subservice:
 - **Service Endpoint**: `/download_account_as_json`
 - **Request Format**: POST with mnemonic in data payload
 - **Response Format**: Complete account JSON data
-- **Timeout**: 5 seconds for service calls
+- **Timeout**: [TIMEOUT_DURATION] for service calls
 
 ### Database Integration
 - **User Lookup**: Retrieves user's account information from database

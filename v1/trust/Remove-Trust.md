@@ -123,7 +123,7 @@ curl -X POST https://fennel.network/api/v1/trust/remove_trust/ \
 **Cause**: The specified blockchain address does not exist in the system
 
 ### Service Unavailable
-**500 Server Error**: Fennel subservice is not accessible or responding
+**500 Server Error**: service unavailable
 
 ### Insufficient Balance
 **400 Bad Request**: User does not have sufficient FNL tokens for transaction fee

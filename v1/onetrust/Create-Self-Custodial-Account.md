@@ -165,7 +165,7 @@ The endpoint integrates with the Fennel subservice:
 - **Service Endpoint**: `/create_account`
 - **Request Format**: GET request (no parameters)
 - **Response Format**: JSON with mnemonic, publicKey, and address
-- **Timeout**: 5 seconds for service calls
+- **Timeout**: [TIMEOUT_DURATION] for service calls
 
 ### Database Integration
 - **UserKeys Model**: Stores account information in the database

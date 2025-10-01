@@ -147,7 +147,7 @@ curl -X GET https://fennel.network/api/v1/trust/get_trust_requests/ \
 ## Error Conditions
 
 ### Service Unavailable
-**500 Server Error**: Fennel subservice is not accessible or responding
+**500 Server Error**: service unavailable
 
 ### Invalid Address
 **400 Bad Request**: The specified blockchain address does not exist

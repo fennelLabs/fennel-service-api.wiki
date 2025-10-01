@@ -218,7 +218,7 @@ curl -X POST "https://fennel.network/api/v1/fennel/send_signal_list/" \
 
 ### Individual Signal Processing
 For each signal in the list:
-1. **Signal Validation**: Validates the signal using SignalForm
+1. **Signal Validation**: Validates the signal using the signal form
 2. **Signal Creation**: Creates a Signal object in the database
 3. **Recipient Group Assignment**: Assigns recipient group if specified
 4. **Signal Sending**: Attempts to send the signal to the blockchain
@@ -322,7 +322,7 @@ The endpoint uses `SignalTextSerializer` for request validation:
 - **Object Validation**: Ensures each signal object is properly formatted
 - **Error Reporting**: Provides detailed validation error messages
 
-### SignalForm Integration
+### Signal Form Integration
 - **Content Validation**: Validates signal content and recipient groups
 - **Group Validation**: Ensures recipient groups exist if specified
 - **Error Handling**: Provides detailed validation error messages

@@ -164,11 +164,12 @@ curl -X POST https://fennel.network/api/v1/crypto/dh/get_my_keypair/ \
 
 ## Integration Notes
 
-### Database Query
-The endpoint performs the following database operation:
+### Database Integration
+The endpoint performs database operations to retrieve user keypairs:
 ```python
-UserKeys.objects.filter(user=request.user).exists()
-UserKeys.objects.get(user=request.user)
+# Database operations for keypair retrieval
+keypair_exists = UserKeys.objects.filter(user=request.user).exists()
+user_keypair = UserKeys.objects.get(user=request.user)
 ```
 
 ### Response Format

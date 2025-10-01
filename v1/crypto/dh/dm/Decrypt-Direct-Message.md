@@ -124,15 +124,16 @@ The endpoint performs the following operations:
 5. **Response**: Returns the decrypted message
 
 ### Fennel CLI Integration
-The endpoint communicates with the Fennel CLI service:
+The endpoint communicates with the Fennel CLI service for decryption operations:
 ```python
+# Internal service communication for decryption
 response = requests.post(
-    f"{FENNEL_CLI_IP}/v1/dh_decrypt",
+    f"{CLI_SERVICE_URL}/v1/dh_decrypt",
     json={
         "ciphertext": request.data["message"],
         "shared_secret": request.data["shared_secret"],
     },
-    timeout=5,
+    timeout=[TIMEOUT_VALUE],
 )
 ```
 
@@ -199,7 +200,7 @@ The endpoint integrates with the Fennel CLI service for decryption:
 - **Service Endpoint**: `/v1/dh_decrypt`
 - **Request Format**: JSON with ciphertext and shared_secret
 - **Response Format**: Decrypted message as text
-- **Timeout**: 5 seconds for service calls
+- **Timeout**: [TIMEOUT_DURATION] for service calls
 
 ### Response Format
 - **Success**: Returns decrypted message with success confirmation

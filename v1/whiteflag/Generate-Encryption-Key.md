@@ -64,7 +64,7 @@ This endpoint does not require a request body.
 **Error Conditions:**
 - Source API group lacks Diffie-Hellman keypair
 - Target API group lacks Diffie-Hellman keypair
-- Fennel CLI service is unreachable
+- service unavailable
 - Key generation failed
 
 ## Example Usage
@@ -125,9 +125,9 @@ The shared secret generation uses Elliptic Curve Diffie-Hellman (ECDH):
 ## Dependencies
 
 ### Fennel CLI Service
-- **Endpoint**: `{FENNEL_CLI_IP}/v1/accept_encryption_channel`
+- **Endpoint**: `{CLI_SERVICE_URL}/v1/accept_encryption_channel`
 - **Method**: POST
-- **Timeout**: 5 seconds
+- **Timeout**: [TIMEOUT_DURATION]
 - **Purpose**: Performs the actual ECDH key exchange computation
 
 ### Database Requirements

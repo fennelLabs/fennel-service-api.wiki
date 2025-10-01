@@ -24,7 +24,7 @@ This endpoint does not require a request body.
 
 ### Error Response (404 Not Found)
 
-Returns a 404 error if the Fennel subservice is not accessible.
+Returns a 404 error if the subservice is not accessible.
 
 ## Example Usage
 
@@ -38,5 +38,5 @@ curl -X GET https://fennel.network/api/v1/fennel/healthcheck/
 - Used for monitoring and health checks of the blockchain infrastructure
 - Returns a simple "Ok" string when the subservice is reachable
 - Does not require authentication, making it suitable for external monitoring
-- Timeout is set to 5 seconds for the subservice connection
+- Timeout is set to [TIMEOUT_DURATION] for the subservice connection
 - If the subservice is down, this endpoint will return a 404 error

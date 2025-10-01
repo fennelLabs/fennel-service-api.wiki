@@ -38,6 +38,6 @@ curl -X GET https://fennel.network/api/v1/whiteflag/healthcheck/
 - Used for monitoring and health checks of the WhiteFlag protocol infrastructure
 - Returns a simple "Ok" string when the CLI service is reachable
 - Does not require authentication, making it suitable for external monitoring
-- Timeout is set to 5 seconds for the CLI service connection
+- Timeout is set to [TIMEOUT_DURATION] for the CLI service connection
 - If the CLI service is down, this endpoint will return a 404 error
 - The CLI service is essential for WhiteFlag message encoding and decoding operations

@@ -178,7 +178,7 @@ curl -X POST "https://fennel.network/api/v1/fennel/get_fee_for_send_signal_list/
 
 ### Individual Signal Processing
 For each signal in the list:
-1. **Signal Validation**: Validates the signal using SignalForm
+1. **Signal Validation**: Validates the signal using the signal form
 2. **Fee Calculation**: Calls record_signal_fee to calculate the fee
 3. **Result Compilation**: Compiles success/failure status and fee information
 

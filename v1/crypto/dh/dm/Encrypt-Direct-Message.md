@@ -124,15 +124,16 @@ The endpoint performs the following operations:
 5. **Response**: Returns the encrypted message
 
 ### Fennel CLI Integration
-The endpoint communicates with the Fennel CLI service:
+The endpoint communicates with the Fennel CLI service for encryption operations:
 ```python
+# Internal service communication for encryption
 response = requests.post(
-    f"{FENNEL_CLI_IP}/v1/dh_encrypt",
+    f"{CLI_SERVICE_URL}/v1/dh_encrypt",
     json={
         "plaintext": request.data["message"],
         "shared_secret": request.data["shared_secret"],
     },
-    timeout=5,
+    timeout=[TIMEOUT_VALUE],
 )
 ```
 
@@ -199,7 +200,7 @@ The endpoint integrates with the Fennel CLI service for encryption:
 - **Service Endpoint**: `/v1/dh_encrypt`
 - **Request Format**: JSON with plaintext and shared_secret
 - **Response Format**: Encrypted message as text
-- **Timeout**: 5 seconds for service calls
+- **Timeout**: [TIMEOUT_DURATION] for service calls
 
 ### Response Format
 - **Success**: Returns encrypted message with success confirmation

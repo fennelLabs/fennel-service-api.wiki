@@ -177,7 +177,7 @@ The endpoint integrates with the Fennel subservice:
 - **Service Endpoint**: `/get_address`
 - **Request Format**: POST with mnemonic in data payload
 - **Response Format**: JSON with address
-- **Timeout**: 5 seconds for service calls
+- **Timeout**: [TIMEOUT_DURATION] for service calls
 
 ### Mnemonic Processing
 - **Format Validation**: Validates mnemonic format before processing

@@ -57,21 +57,21 @@ curl -X GET https://fennel.network/api/v1/livecheck/
 
 ## Processing Flow
 
-1. **Fennel CLI Check**: Makes a GET request to `{FENNEL_CLI_IP}/v1/hello_there/` with 5-second timeout
-2. **Subservice Check**: Makes a GET request to `{FENNEL_SUBSERVICE_IP}/healthcheck` with 5-second timeout
+1. **Fennel CLI Check**: Makes a GET request to `{CLI_SERVICE_URL}/v1/hello_there/` with 5-second timeout
+2. **Subservice Check**: Makes a GET request to `{SUBSERVICE_URL}/healthcheck` with 5-second timeout
 3. **Response**: Returns empty JSON on success, 404 error on any failure
 
 ## Dependencies Checked
 
 ### Fennel CLI Service
-- **Endpoint**: `{FENNEL_CLI_IP}/v1/hello_there/`
-- **Timeout**: 5 seconds
+- **Endpoint**: `{CLI_SERVICE_URL}/v1/hello_there/`
+- **Timeout**: [TIMEOUT_DURATION]
 - **Expected Response**: HTTP 200
 - **Purpose**: Verifies the Fennel CLI service is operational
 
 ### Subservice
-- **Endpoint**: `{FENNEL_SUBSERVICE_IP}/healthcheck`
-- **Timeout**: 5 seconds
+- **Endpoint**: `{SUBSERVICE_URL}/healthcheck`
+- **Timeout**: [TIMEOUT_DURATION]
 - **Expected Response**: HTTP 200
 - **Purpose**: Verifies the Node.js subservice is operational
 
@@ -89,7 +89,7 @@ curl -X GET https://fennel.network/api/v1/livecheck/
 
 ### Timeout
 - **Response**: 404 Not Found
-- **Cause**: Either service takes longer than 5 seconds to respond
+- **Cause**: Either service takes longer than [TIMEOUT_DURATION] to respond
 
 ## Use Cases
 
@@ -117,11 +117,11 @@ curl -X GET https://fennel.network/api/v1/livecheck/
 
 ### Environment Variables
 The endpoint uses the following environment variables:
-- `FENNEL_CLI_IP`: IP address of the Fennel CLI service
-- `FENNEL_SUBSERVICE_IP`: IP address of the Subservice
+- `CLI_SERVICE_URL`: URL of the Fennel CLI service
+- `SUBSERVICE_URL`: URL of the Subservice
 
 ### Timeout Configuration
-- **Request Timeout**: 5 seconds per service check
+- **Request Timeout**: [TIMEOUT_DURATION] per service check
 - **Total Timeout**: Maximum 10 seconds (5s + 5s)
 - **Fail Fast**: Returns 404 immediately if any service fails
 
@@ -193,5 +193,5 @@ The endpoint uses the following environment variables:
 - Use for comprehensive system health validation
 - Essential for production monitoring and alerting
 - No authentication required for monitoring systems
-- Timeout is set to 5 seconds per service check
+- Timeout is set to [TIMEOUT_DURATION] per service check
 - Fails fast - returns 404 immediately on any service failure

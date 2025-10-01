@@ -71,7 +71,7 @@ This endpoint requires authentication.
 
 ```json
 {
-  "error": "could not get account json"
+  "error": "account data unavailable"
 }
 ```
 
@@ -124,7 +124,7 @@ curl -X POST "https://fennel.network/api/v1/onetrust/download_self_custodial_acc
 
 ```json
 {
-  "error": "could not get account json"
+  "error": "account data unavailable"
 }
 ```
 
@@ -181,7 +181,7 @@ curl -X POST "https://fennel.network/api/v1/onetrust/download_self_custodial_acc
 #### Invalid User Shard
 ```json
 {
-  "error": "could not get account json"
+  "error": "account data unavailable"
 }
 ```
 **Resolution**: Ensure the user shard is correctly formatted and from the same account
@@ -197,7 +197,7 @@ curl -X POST "https://fennel.network/api/v1/onetrust/download_self_custodial_acc
 #### Subservice Unavailable
 ```json
 {
-  "error": "could not get account json"
+  "error": "account data unavailable"
 }
 ```
 **Resolution**: Check Fennel subservice status and connectivity
@@ -209,7 +209,7 @@ The endpoint integrates with the Fennel subservice:
 - **Service Endpoint**: `/download_account_as_json`
 - **Request Format**: POST with mnemonic in data payload
 - **Response Format**: Complete account JSON data
-- **Timeout**: 5 seconds for service calls
+- **Timeout**: [TIMEOUT_DURATION] for service calls
 
 ### Database Integration
 - **UserKeys Lookup**: Retrieves user's self-custodial account information

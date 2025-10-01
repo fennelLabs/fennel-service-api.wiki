@@ -118,7 +118,7 @@ curl -X GET "https://fennel.network/api/v1/fennel/get_signal_by_id/123/" \
 2. **User Identification**: Identifies the authenticated user
 3. **Signal ID Validation**: Validates the signal_id parameter
 4. **Database Lookup**: Queries the database for the signal with the specified ID
-5. **Signal Serialization**: Serializes the signal data using SignalSerializer
+5. **Signal Serialization**: Serializes the signal data using the signal serializer
 6. **Response**: Returns the signal data or appropriate error
 
 ## Signal Data Structure
@@ -186,14 +186,14 @@ curl -X GET "https://fennel.network/api/v1/fennel/get_signal_by_id/123/" \
 ## Integration Notes
 
 ### Signal Serialization
-The endpoint uses the `SignalSerializer` to format the response:
+The endpoint uses the signal serializer to format the response:
 - **Consistent Format**: Ensures consistent data structure across all signal endpoints
 - **Complete Data**: Returns all available signal metadata
 - **Type Safety**: Properly typed fields for reliable integration
 
 ### Database Operations
-- **Primary Key Lookup**: Uses the signal ID as the primary key for efficient database queries
-- **404 Handling**: Returns 404 for non-existent signals using Django's `get_object_or_404`
+- **Primary Key Lookup**: Uses the signal ID for efficient database queries
+- **404 Handling**: Returns 404 for non-existent signals
 - **Error Handling**: Graceful handling of database errors
 
 ### Response Format
@@ -244,7 +244,7 @@ The endpoint uses the `SignalSerializer` to format the response:
 - This endpoint provides direct access to any signal by its unique ID
 - The endpoint does not filter results based on API group permissions
 - Returns complete signal metadata including blockchain transaction information
-- Uses Django's `get_object_or_404` for efficient error handling
+- Uses database query methods for efficient error handling
 - The response format is consistent with other signal endpoints
 - Signal IDs are unique integers that serve as primary keys
 - The endpoint is optimized for single signal retrieval operations
