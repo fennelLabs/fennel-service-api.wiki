@@ -55,17 +55,53 @@ Authorization: Token your_auth_token_here
     "hash": "0x3efb4e0cfa83122b242634254c1920a769d615dfcc4c670bb53eb6f12843c3ae",
     "signal_id": 42,
     "synced": true,
-    "encoded_signal": "574631000000000000000000000000000000000000000000000000000000000000000000"
+    "encoded_signal": "574631000000000000000000000000000000000000000000000000000000000000000000",
+    "blockNumber": 258844,
+    "blockHash": "0x1234567890abcdef...",
+    "extrinsicIndex": 1,
+    "executionSuccess": true
   },
   "annotation_signal": {
     "hash": "0x4f5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c",
     "signal_id": 43,
     "synced": true,
-    "encoded_signal": "57463100004600000000000000000000000000000000000000000000000000000000000"
+    "encoded_signal": "57463100004600000000000000000000000000000000000000000000000000000000000",
+    "blockNumber": 258845,
+    "blockHash": "0xabcdef1234567890...",
+    "extrinsicIndex": 1,
+    "executionSuccess": true
   },
   "balance": "999000000000000"
 }
 ```
+
+**Response Fields:**
+
+**Original Signal:**
+- `hash` (string): Transaction hash of the original signal
+- `signal_id` (integer): Database ID of the original signal
+- `synced` (boolean): Whether the signal was successfully sent to blockchain
+- `encoded_signal` (string): The WhiteFlag-encoded signal content (binary hex format)
+- `blockNumber` (integer): Block number where transaction was included *(Available since Oct 10, 2025)*
+- `blockHash` (string): Hash of the block containing the transaction *(Available since Oct 10, 2025)*
+- `extrinsicIndex` (integer): Position within the block *(Available since Oct 10, 2025)*
+- `executionSuccess` (boolean): Whether the transaction executed successfully *(Available since Oct 10, 2025)*
+
+**Annotation Signal:**
+- `hash` (string): Transaction hash of the annotation
+- `signal_id` (integer): Database ID of the annotation signal
+- `synced` (boolean): Whether the annotation was successfully sent to blockchain
+- `encoded_signal` (string): The WhiteFlag-encoded annotation content (binary hex format)
+- `blockNumber` (integer): Block number where annotation was included *(Available since Oct 10, 2025)*
+- `blockHash` (string): Hash of the block containing the annotation *(Available since Oct 10, 2025)*
+- `extrinsicIndex` (integer): Position within the block *(Available since Oct 10, 2025)*
+- `executionSuccess` (boolean): Whether the annotation transaction executed successfully *(Available since Oct 10, 2025)*
+
+**balance** (string): User's remaining balance after both transactions (in femtoFNL)
+
+> **Note**: The blockchain indexing fields are automatically captured for all signals sent after October 10, 2025. This enables direct verification of both the signal and annotation on the blockchain without additional queries.
+
+> **Timeout Update**: As of October 12, 2025, the API timeout has been increased from 15 seconds to 30 seconds to accommodate blockchain finalization time (typically 20-25 seconds for both transactions).
 
 ### Error Response (400 Bad Request)
 

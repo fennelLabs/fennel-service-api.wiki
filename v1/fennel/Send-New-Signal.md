@@ -41,9 +41,25 @@ Authorization: Token your_auth_token_here
   "hash": "0x3efb4e0cfa83122b242634254c1920a769d615dfcc4c670bb53eb6f12843c3ae",
   "balance": "999500000000000",
   "signal_id": 42,
-  "synced": true
+  "synced": true,
+  "blockNumber": 258844,
+  "blockHash": "0x1234567890abcdef...",
+  "extrinsicIndex": 1,
+  "executionSuccess": true
 }
 ```
+
+**Response Fields:**
+- `hash` (string): The transaction hash on the blockchain
+- `balance` (string): The user's remaining balance after the transaction (in femtoFNL)
+- `signal_id` (integer): The unique identifier of the created signal in the database
+- `synced` (boolean): Whether the signal was successfully sent to the blockchain
+- `blockNumber` (integer): The block number where the transaction was included *(Available since Oct 10, 2025)*
+- `blockHash` (string): The hash of the block containing the transaction *(Available since Oct 10, 2025)*
+- `extrinsicIndex` (integer): The position of the transaction within the block *(Available since Oct 10, 2025)*
+- `executionSuccess` (boolean): Whether the blockchain transaction executed successfully *(Available since Oct 10, 2025)*
+
+> **Note**: The blockchain indexing fields (`blockNumber`, `blockHash`, `extrinsicIndex`, `executionSuccess`) are automatically captured for all signals sent after October 10, 2025. These fields enable direct blockchain verification without additional queries.
 
 ### Error Response (400 Bad Request)
 

@@ -38,13 +38,18 @@ This endpoint requires authentication.
   "active": true,
   "tx_hash": "0x1234567890abcdef...",
   "mempool_timestamp": "2024-01-15T10:30:05Z",
-  "viewers": ["group1", "group2"]
+  "viewers": ["group1", "group2"],
+  "block_number": 258844,
+  "block_hash": "0xabcdef1234567890...",
+  "extrinsic_index": 1,
+  "execution_success": true,
+  "finalized": true
 }
 ```
 
 **Response Fields:**
 - `id` (integer): Unique signal identifier
-- `signal_text` (string): The WhiteFlag-encoded signal content
+- `signal_text` (string): The WhiteFlag-encoded signal content (binary hex format since Oct 12, 2025)
 - `sender` (string): Username of the signal sender
 - `timestamp` (string): When the signal was created (ISO 8601 format)
 - `synced` (boolean): Whether the signal has been synced to the blockchain
@@ -52,6 +57,16 @@ This endpoint requires authentication.
 - `tx_hash` (string): Blockchain transaction hash (if synced)
 - `mempool_timestamp` (string): When the signal was added to mempool
 - `viewers` (array): List of API groups that can view this signal
+- `block_number` (integer): Block number containing the transaction *(Available for signals after Oct 10, 2025)*
+- `block_hash` (string): Hash of the block containing the transaction *(Available for signals after Oct 10, 2025)*
+- `extrinsic_index` (integer): Position within the block *(Available for signals after Oct 10, 2025)*
+- `execution_success` (boolean): Whether the transaction executed successfully *(Available for signals after Oct 10, 2025)*
+- `finalized` (boolean): Whether the block has been finalized (irreversible) *(Available for signals after Oct 10, 2025)*
+
+> **Important**: As of October 12, 2025, WhiteFlag signals are stored in **binary hex format** (not ASCII). This ensures:
+> - **50% storage reduction** (each byte requires 1 byte instead of 2)
+> - **Full interoperability** with other WhiteFlag protocol implementations
+> - **Correct decoding** of the "WF" prefix (bytes 0x57 0x46)
 
 ### Error Response (401 Unauthorized)
 
